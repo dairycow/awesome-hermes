@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes Agent Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f0f23;
+    --node-bg: #1a1a2e;
+    --node-border: #2a2a4a;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --connector: #2a2a4a;
+    --purple: #8b5cf6;
+    --blue: #3b82f6;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --cyan: #06b6d4;
+    --orange: #f97316;
+    --pink: #ec4899;
+    --gray: #64748b;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── Header ─────────────────────────────────────────── */
+  .header {
+    text-align: center;
+    padding: 64px 24px 40px;
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 120px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--purple), transparent);
+  }
+  .header .logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .header .logo-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--purple), var(--cyan));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 0 24px rgba(139,92,246,.35);
+  }
+  .header h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, #c4b5fd 50%, #67e8f9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header .subtitle {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-top: 8px;
+  }
+
+  /* ── Legend ──────────────────────────────────────────── */
+  .legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px 24px 48px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: .8rem; color: var(--text-muted);
+    padding: 4px 12px;
+    background: var(--node-bg);
+    border-radius: 20px;
+    border: 1px solid var(--node-border);
+  }
+  .legend-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+  .legend-arrow {
+    color: var(--node-border);
+    font-size: 1.1rem;
+  }
+
+  /* ── Roadmap Container ──────────────────────────────── */
+  .roadmap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    position: relative;
+  }
+
+  /* vertical spine */
+  .roadmap::before {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: var(--connector);
+    transform: translateX(-50%);
+  }
+
+  /* ── Section ────────────────────────────────────────── */
+  .section {
+    position: relative;
+    margin-bottom: 56px;
+  }
+
+  /* connector dot on spine */
+  .section::before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--section-color);
+    transform: translate(-50%, 0);
+    z-index: 2;
+    box-shadow: 0 0 12px var(--section-color);
+  }
+
+  /* connector line from spine to section header */
+  .section::after {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    width: 40px;
+    height: 2px;
+    background: var(--section-color);
+    z-index: 1;
+  }
+
+  .section[data-align="left"]::after {
+    transform: translateX(-100%);
+  }
+  .section[data-align="right"]::after {
+    transform: translateX(0);
+  }
+
+  /* ── Section Header Node ────────────────────────────── */
+  .section-header {
+    position: relative;
+    z-index: 3;
+    width: 48%;
+    padding: 16px 24px;
+    background: var(--node-bg);
+    border: 1px solid var(--section-color);
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: box-shadow .25s, transform .25s;
+  }
+  .section-header:hover {
+    transform: translateY(-2px);
+  }
+  .section-header .section-num {
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--section-color);
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .section-header .section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .section-header .section-icon {
+    font-size: 1.3rem;
+    margin-right: 6px;
+  }
+
+  .section[data-align="left"] .section-header {
+    margin-left: auto;
+    margin-right: calc(50% + 44px);
+  }
+  .section[data-align="right"] .section-header {
+    margin-right: auto;
+    margin-left: calc(50% + 44px);
+  }
+
+  /* glow */
+  .section-header::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 12px;
+    background: transparent;
+    box-shadow: 0 0 20px -4px var(--section-color);
+    opacity: 0;
+    transition: opacity .3s;
+    pointer-events: none;
+  }
+  .section-header:hover::before {
+    opacity: .55;
+  }
+
+  /* ── Sub-nodes Row ──────────────────────────────────── */
+  .subnodes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+    justify-content: center;
+    position: relative;
+    z-index: 3;
+    padding: 0 4px;
+  }
+
+  /* ── Sub-node ───────────────────────────────────────── */
+  .subnode {
+    position: relative;
+    background: var(--node-bg);
+    border: 1px solid var(--node-border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: .85rem;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+    text-decoration: none;
+    text-align: center;
+    min-width: 120px;
+    max-width: 200px;
+  }
+  .subnode:hover {
+    border-color: var(--section-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px -4px rgba(0,0,0,.5);
+  }
+  .subnode .subnode-title {
+    display: block;
+  }
+  .subnode .subnode-children {
+    display: block;
+    margin-top: 6px;
+    font-size: .72rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── Tooltip ────────────────────────────────────────── */
+  .tooltip {
+    position: fixed;
+    z-index: 999;
+    background: #22223a;
+    border: 1px solid var(--node-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: .78rem;
+    color: var(--text-muted);
+    max-width: 260px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .15s;
+    box-shadow: 0 8px 32px rgba(0,0,0,.4);
+  }
+  .tooltip.visible { opacity: 1; }
+  .tooltip .tt-title {
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+    font-size: .84rem;
+  }
+
+  /* ── Arrow between sections ─────────────────────────── */
+  .section-connector {
+    text-align: center;
+    margin: -16px auto 20px;
+    position: relative;
+    z-index: 2;
+  }
+  .section-connector svg {
+    display: inline-block;
+  }
+
+  /* ── Related Section ────────────────────────────────── */
+  .related {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+    text-align: center;
+  }
+  .related h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--text-muted);
+  }
+  .related-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+  .related-item {
+    background: var(--node-bg);
+    border: 1px solid var(--node-border);
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: .88rem;
+    color: var(--text-muted);
+    transition: border-color .2s, color .2s;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .related-item:hover {
+    border-color: var(--gray);
+    color: #fff;
+  }
+
+  /* ── Footer ─────────────────────────────────────────── */
+  .footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--text-muted);
+    font-size: .78rem;
+    border-top: 1px solid var(--node-border);
+  }
+  .footer a {
+    color: var(--purple);
+    text-decoration: none;
+  }
+  .footer a:hover { text-decoration: underline; }
+
+  /* ── Mobile ─────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .roadmap::before { left: 20px; }
+    .section::before { left: 20px; }
+    .section::after { display: none; }
+    .section[data-align="left"] .section-header,
+    .section[data-align="right"] .section-header {
+      width: calc(100% - 48px);
+      margin-left: 48px;
+      margin-right: 0;
+    }
+    .subnode { min-width: 100px; max-width: 160px; font-size: .8rem; padding: 8px 12px; }
+    .header h1 { font-size: 1.8rem; }
+  }
+
+  /* ── Animations ─────────────────────────────────────── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- Tooltip element -->
+<div class="tooltip" id="tooltip">
+  <div class="tt-title" id="tt-title"></div>
+  <div id="tt-body"></div>
+</div>
+
+<!-- ═══ Header ═══ -->
+<header class="header">
+  <div class="logo-row">
+    <div class="logo-icon">⚡</div>
+    <h1>Hermes Agent</h1>
+  </div>
+  <p class="subtitle">Step-by-step guide to mastering Hermes Agent in 2026</p>
+</header>
+
+<!-- ═══ Legend ═══ -->
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot" style="background:var(--purple)"></span> Beginner</div>
+  <span class="legend-arrow">→</span>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--amber)"></span> Intermediate</div>
+  <span class="legend-arrow">→</span>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--pink)"></span> Advanced</div>
+</div>
+
+<!-- ═══ Roadmap ═══ -->
+<div class="roadmap" id="roadmap"></div>
+
+<!-- ═══ Related ═══ -->
+<div class="related" id="related">
+  <h2>Related Topics</h2>
+  <div class="related-grid" id="related-grid"></div>
+</div>
+
+<!-- ═══ Footer ═══ -->
+<div class="footer">
+  Community roadmap for <a href="https://hermes-agent.nousresearch.com" target="_blank">Hermes Agent</a> by Nous Research &middot; Inspired by <a href="https://roadmap.sh" target="_blank">roadmap.sh</a>
+</div>
+
+<script>
+// ── Data ──────────────────────────────────────────────────
+const sections = [
+  {
+    id: 'introduction',
+    num: 'Section 1',
+    title: 'Introduction',
+    icon: '🚀',
+    color: '#8b5cf6',
+    align: 'left',
+    nodes: [
+      { title: 'What is an AI Agent?', desc: 'Understand the concept of autonomous AI agents that can reason, plan, and use tools to accomplish tasks.', children: '' },
+      { title: 'What is Hermes Agent?', desc: 'An open-source, extensible AI agent by Nous Research with CLI, gateway, and API server modes.', children: '' },
+      { title: 'Install & Setup', desc: 'Get Hermes Agent running on your machine.', children: 'hermes setup, hermes doctor' },
+      { title: 'First Conversation', desc: 'Start your first chat session with Hermes.', children: 'hermes, hermes chat' },
+      { title: 'Ways to Use Hermes', desc: 'Three primary interfaces for interacting with Hermes.', children: 'CLI, Gateway, API Server' }
+    ]
+  },
+  {
+    id: 'basics',
+    num: 'Section 2',
+    title: 'Understand the Basics',
+    icon: '📘',
+    color: '#3b82f6',
+    align: 'right',
+    nodes: [
+      { title: 'Configuration', desc: 'Set up your environment and preferences.', children: 'config.yaml, .env' },
+      { title: 'Models & Providers', desc: 'Connect to various LLM providers.', children: 'OpenRouter, Anthropic, OpenAI, DeepSeek, xAI, local models, custom endpoints' },
+      { title: 'Toolsets', desc: 'Built-in tools Hermes can use to interact with the world.', children: 'terminal, file, web, browser, vision, code_execution' },
+      { title: 'Memory System', desc: 'How Hermes remembers across conversations.', children: 'persistent memory, user profiles, memory providers' },
+      { title: 'Context & Sessions', desc: 'Manage conversation context effectively.', children: 'session management, context compression' }
+    ]
+  },
+  {
+    id: 'cli',
+    num: 'Section 3',
+    title: 'CLI Essentials',
+    icon: '💻',
+    color: '#10b981',
+    align: 'left',
+    nodes: [
+      { title: 'hermes chat flags', desc: 'Command-line options for controlling chat behavior.', children: '-q, -m, -t, --provider, --yolo' },
+      { title: 'Slash Commands', desc: 'In-chat commands for controlling your session.', children: '/new, /model, /skills, /tools, /help, /reset, /undo, /compress' },
+      { title: 'Session Management', desc: 'Resume, branch, and manage conversation history.', children: '/resume, /title, /branch, /history, /save' },
+      { title: 'Configuration CLI', desc: 'Manage Hermes configuration from the command line.', children: 'hermes config, hermes model, hermes setup' }
+    ]
+  },
+  {
+    id: 'tools',
+    num: 'Section 4',
+    title: 'Tools Deep Dive',
+    icon: '🔧',
+    color: '#f59e0b',
+    align: 'right',
+    nodes: [
+      { title: 'Terminal & Shell', desc: 'Execute commands and manage processes.', children: 'command execution, background processes, PTY mode' },
+      { title: 'File Operations', desc: 'Read, write, patch, and search files.', children: 'read, write, patch, search' },
+      { title: 'Web & Browser', desc: 'Search the web and automate browser tasks.', children: 'web_search, web_extract, browser automation' },
+      { title: 'Vision & Media', desc: 'Analyze images, generate speech, and create media.', children: 'image analysis, TTS, STT, image generation' },
+      { title: 'Code Execution', desc: 'Run Python code in a sandboxed environment.', children: 'sandboxed Python, hermes_tools API' }
+    ]
+  },
+  {
+    id: 'gateway',
+    num: 'Section 5',
+    title: 'Gateway & Messaging',
+    icon: '📨',
+    color: '#ef4444',
+    align: 'left',
+    nodes: [
+      { title: 'Platform Setup', desc: 'Connect Hermes to messaging platforms.', children: 'Discord, Telegram, Slack, WhatsApp, Signal, Matrix, Email' },
+      { title: 'Gateway Management', desc: 'Control the gateway service lifecycle.', children: 'hermes gateway run/start/stop/status' },
+      { title: 'Slash Commands (Gateway)', desc: 'Platform-specific commands for managing conversations.', children: '/approve, /deny, /restart, /sethome, /status, /platforms' },
+      { title: 'Voice Mode', desc: 'Enable voice input and output on messaging platforms.', children: '/voice on/off/tts, STT providers, TTS providers' },
+      { title: 'Multi-Platform Patterns', desc: 'Best practices for running across multiple platforms simultaneously.', children: '' }
+    ]
+  },
+  {
+    id: 'skills',
+    num: 'Section 6',
+    title: 'Skills System',
+    icon: '🧠',
+    color: '#8b5cf6',
+    align: 'right',
+    nodes: [
+      { title: 'What are Skills?', desc: 'Reusable instruction sets that extend Hermes capabilities.', children: 'SKILL.md, frontmatter, categories' },
+      { title: 'Installing Skills', desc: 'Add skills from the hub or custom URLs.', children: 'hermes skills install, hub, URLs' },
+      { title: 'Creating Custom Skills', desc: 'Build your own skills with templates and scripts.', children: 'structure, references, templates, scripts' },
+      { title: 'Skill Best Practices', desc: 'Write effective, reliable skills.', children: 'trigger conditions, numbered steps, pitfalls' },
+      { title: 'Curator', desc: 'Automatic skill maintenance and lifecycle management.', children: 'automatic maintenance, pinning, archival' }
+    ]
+  },
+  {
+    id: 'advanced',
+    num: 'Section 7',
+    title: 'Advanced Features',
+    icon: '⚡',
+    color: '#06b6d4',
+    align: 'left',
+    nodes: [
+      { title: 'Subagents & Delegation', desc: 'Spawn child agents for parallel task execution.', children: 'delegate_task, batch mode, leaf vs orchestrator' },
+      { title: 'Cron Jobs', desc: 'Schedule recurring automated tasks.', children: 'scheduling, delivery, context chaining, scripts' },
+      { title: 'MCP Servers', desc: 'Connect to Model Context Protocol servers.', children: 'hermes mcp add/list/test, stdio, HTTP' },
+      { title: 'Webhooks', desc: 'Subscribe to external events and triggers.', children: 'hermes webhook subscribe/list/test' },
+      { title: 'Kanban & Multi-Agent', desc: 'Coordinate multiple agents with task boards.', children: 'boards, tasks, workers, dispatcher' },
+      { title: 'Credential Pools', desc: 'Manage API keys with automatic rotation.', children: 'hermes auth, rotation, exhaustion handling' },
+      { title: 'Profiles', desc: 'Isolated configurations for different use cases.', children: 'hermes profile create/use/export' }
+    ]
+  },
+  {
+    id: 'best-practices',
+    num: 'Section 8',
+    title: 'Best Practices',
+    icon: '✅',
+    color: '#f97316',
+    align: 'right',
+    nodes: [
+      { title: 'Provider Selection', desc: 'Choose the right model for the task.', children: 'cost vs quality, credential pooling' },
+      { title: 'Context Management', desc: 'Keep conversations within token limits.', children: '/compress, session pruning, token awareness' },
+      { title: 'Security', desc: 'Protect sensitive data and prevent unauthorized actions.', children: 'Tirith scanner, approvals, secret redaction, PII' },
+      { title: 'Cost Optimization', desc: 'Minimize spending while maintaining quality.', children: 'prompt caching, model routing, auxiliary models' },
+      { title: 'Prompt Engineering', desc: 'Craft effective instructions for Hermes.', children: 'system prompts, AGENTS.md, CLAUDE.md' }
+    ]
+  },
+  {
+    id: 'scaling',
+    num: 'Section 9',
+    title: 'Scaling & Production',
+    icon: '🏗️',
+    color: '#ec4899',
+    align: 'left',
+    nodes: [
+      { title: 'Multi-Profile Workflows', desc: 'Run multiple agents in parallel with isolated configs.', children: 'parallel agents, worktree mode' },
+      { title: 'Autonomous Pipelines', desc: 'Build self-running agent workflows.', children: 'cron + kanban + delegation' },
+      { title: 'Multi-Agent Coordination', desc: 'Orchestrate teams of specialized agents.', children: 'tmux spawning, context relay' },
+      { title: 'Monitoring & Debugging', desc: 'Track agent health and diagnose issues.', children: '/debug, logs, insights, doctor' },
+      { title: 'Contributing', desc: 'Help improve Hermes Agent.', children: 'project layout, testing, adding tools/commands' }
+    ]
+  }
+];
+
+const relatedTopics = [
+  'AI Agents Roadmap',
+  'Prompt Engineering',
+  'Shell / Bash',
+  'Git & GitHub',
+  'Python',
+  'MCP Protocol'
+];
+
+// ── Tooltips ──────────────────────────────────────────────
+const tooltips = {
+  'What is an AI Agent?': 'Autonomous systems that use LLMs to reason about tasks, select tools, and iterate until goals are met.',
+  'What is Hermes Agent?': 'An open-source AI agent by Nous Research — extensible, multi-platform, with CLI, gateway, and API server modes.',
+  'Install & Setup': 'Install Hermes via pip or Docker, then run hermes setup to configure providers and hermes doctor to verify.',
+  'First Conversation': 'Launch hermes or hermes chat to start an interactive session. Try asking it to write code or search the web.',
+  'Ways to Use Hermes': 'CLI for local use, Gateway for messaging platforms (Discord, Telegram, etc.), API Server for integrations.',
+  'Configuration': 'config.yaml for settings, .env for secrets. Run hermes config to manage interactively.',
+  'Models & Providers': 'Hermes supports OpenRouter, Anthropic, OpenAI, DeepSeek, xAI, local models via Ollama, and custom endpoints.',
+  'Toolsets': 'Built-in tools: terminal (shell), file (read/write/patch), web (search/extract), browser (automation), vision (images), code_execution (Python).',
+  'Memory System': 'Hermes persists memories across sessions, builds user profiles, and supports pluggable memory providers.',
+  'Context & Sessions': 'Manage token usage with context compression. Sessions can be saved, resumed, and branched.',
+  'hermes chat flags': '-q (quiet), -m (model), -t (toolset), --provider (override), --yolo (auto-approve).',
+  'Slash Commands': 'Control your chat: /new, /model, /skills, /tools, /help, /reset, /undo, /compress.',
+  'Session Management': '/resume (continue), /title (rename), /branch (fork), /history (list), /save (export).',
+  'Configuration CLI': 'hermes config set/get, hermes model list/default, hermes setup for guided configuration.',
+  'Terminal & Shell': 'Execute commands, run background processes, use PTY mode for interactive programs.',
+  'File Operations': 'Read files, write files, apply targeted patches, and search with ripgrep-backed content search.',
+  'Web & Browser': 'web_search for queries, web_extract for content, full browser automation with click/type/navigate.',
+  'Vision & Media': 'Analyze images with vision AI, text-to-speech, speech-to-text, and image generation.',
+  'Code Execution': 'Run Python in a sandboxed environment with the hermes_tools API for data processing.',
+  'Platform Setup': 'Connect to Discord, Telegram, Slack, WhatsApp, Signal, Matrix, or Email via gateway.',
+  'Gateway Management': 'hermes gateway run (foreground), start/stop (background), status (health check).',
+  'Slash Commands (Gateway)': '/approve (allow action), /deny (reject), /restart, /sethome, /status, /platforms.',
+  'Voice Mode': '/voice on/off/tts — enable voice input/output, configure STT and TTS providers.',
+  'Multi-Platform Patterns': 'Run Hermes on multiple platforms simultaneously with shared memory and profiles.',
+  'What are Skills?': 'Skills are SKILL.md files with frontmatter that define reusable instruction sets organized by category.',
+  'Installing Skills': 'hermes skills install <name> — install from the hub, GitHub URLs, or local paths.',
+  'Creating Custom Skills': 'Define structure with frontmatter, add references, use templates, and include helper scripts.',
+  'Skill Best Practices': 'Use clear trigger conditions, numbered steps, avoid common pitfalls like vague instructions.',
+  'Curator': 'Automatic skill maintenance — pin important skills, archive unused ones, keep skills updated.',
+  'Subagents & Delegation': 'delegate_task spawns child agents. Batch mode for parallel execution. Leaf vs orchestrator patterns.',
+  'Cron Jobs': 'Schedule tasks with hermes cron — set delivery method, chain contexts, run scripts on schedule.',
+  'MCP Servers': 'hermes mcp add/list/test — connect to Model Context Protocol servers via stdio or HTTP transport.',
+  'Webhooks': 'hermes webhook subscribe/list/test — react to external events from GitHub, Stripe, custom sources.',
+  'Kanban & Multi-Agent': 'Create boards, assign tasks, spawn workers, use the dispatcher for load balancing.',
+  'Credential Pools': 'hermes auth manages API keys with automatic rotation and exhaustion handling.',
+  'Profiles': 'hermes profile create/use/export — isolated configs for different projects, models, or permission sets.',
+  'Provider Selection': 'Balance cost and quality — use credential pooling to avoid rate limits.',
+  'Context Management': 'Use /compress regularly, prune old sessions, be aware of token usage per model.',
+  'Security': 'Tirith security scanner, approval workflows, automatic secret redaction, PII detection.',
+  'Cost Optimization': 'Enable prompt caching, route to cheaper models for simple tasks, use auxiliary models.',
+  'Prompt Engineering': 'Craft system prompts, use AGENTS.md and CLAUDE.md for project-specific instructions.',
+  'Multi-Profile Workflows': 'Run parallel agents with isolated configs using worktree mode for code projects.',
+  'Autonomous Pipelines': 'Combine cron scheduling + kanban task boards + agent delegation for self-running workflows.',
+  'Multi-Agent Coordination': 'Spawn agents in tmux sessions, relay context between agents, orchestrate teams.',
+  'Monitoring & Debugging': '/debug for verbose output, check logs, use insights dashboard, run hermes doctor.',
+  'Contributing': 'Understand project layout, write tests, add new tools or commands to Hermes Agent.'
+};
+
+// ── Render ────────────────────────────────────────────────
+const roadmapEl = document.getElementById('roadmap');
+const tooltipEl = document.getElementById('tooltip');
+const ttTitle = document.getElementById('tt-title');
+const ttBody = document.getElementById('tt-body');
+
+// Down arrow SVG between sections
+function arrowSvg(color) {
+  return `<div class="section-connector">
+    <svg width="24" height="32" viewBox="0 0 24 32" fill="none">
+      <path d="M12 0 L12 24 M6 20 L12 28 L18 20" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+    </svg>
+  </div>`;
+}
+
+sections.forEach((sec, si) => {
+  // Section wrapper
+  const div = document.createElement('div');
+  div.className = 'section fade-in';
+  div.id = sec.id;
+  div.style.setProperty('--section-color', sec.color);
+  div.setAttribute('data-align', sec.align);
+
+  // Header
+  const header = document.createElement('a');
+  header.href = '#' + sec.id;
+  header.className = 'section-header';
+  header.innerHTML = `
+    <div class="section-num">${sec.num}</div>
+    <div class="section-title"><span class="section-icon">${sec.icon}</span>${sec.title}</div>
+  `;
+  header.addEventListener('click', e => e.preventDefault());
+  div.appendChild(header);
+
+  // Sub-nodes
+  const row = document.createElement('div');
+  row.className = 'subnodes';
+  sec.nodes.forEach(n => {
+    const node = document.createElement('a');
+    node.href = '#' + sec.id;
+    node.className = 'subnode';
+    node.setAttribute('data-tooltip', n.title);
+    node.innerHTML = `
+      <span class="subnode-title">${n.title}</span>
+      ${n.children ? `<span class="subnode-children">${n.children}</span>` : ''}
+    `;
+    node.addEventListener('click', e => e.preventDefault());
+    row.appendChild(node);
+  });
+  div.appendChild(row);
+
+  roadmapEl.appendChild(div);
+
+  // Arrow connector (not after last section)
+  if (si < sections.length - 1) {
+    const arrowContainer = document.createElement('div');
+    arrowContainer.innerHTML = arrowSvg(sec.color);
+    roadmapEl.appendChild(arrowContainer.firstElementChild);
+  }
+});
+
+// Related topics
+const relatedGrid = document.getElementById('related-grid');
+relatedTopics.forEach(t => {
+  const a = document.createElement('a');
+  a.className = 'related-item';
+  a.href = '#';
+  a.textContent = t;
+  a.addEventListener('click', e => e.preventDefault());
+  relatedGrid.appendChild(a);
+});
+
+// ── Tooltip logic ─────────────────────────────────────────
+let tooltipTimeout;
+document.addEventListener('mouseover', e => {
+  const subnode = e.target.closest('.subnode');
+  if (subnode) {
+    const key = subnode.getAttribute('data-tooltip');
+    const tip = tooltips[key];
+    if (tip) {
+      ttTitle.textContent = key;
+      ttBody.textContent = tip;
+      tooltipEl.classList.add('visible');
+      positionTooltip(e);
+    }
+  }
+});
+document.addEventListener('mousemove', e => {
+  if (tooltipEl.classList.contains('visible')) {
+    positionTooltip(e);
+  }
+});
+document.addEventListener('mouseout', e => {
+  const subnode = e.target.closest('.subnode');
+  if (subnode) {
+    tooltipEl.classList.remove('visible');
+  }
+});
+
+function positionTooltip(e) {
+  let x = e.clientX + 14;
+  let y = e.clientY + 14;
+  const rect = tooltipEl.getBoundingClientRect();
+  if (x + rect.width > window.innerWidth - 10) {
+    x = e.clientX - rect.width - 14;
+  }
+  if (y + rect.height > window.innerHeight - 10) {
+    y = e.clientY - rect.height - 14;
+  }
+  tooltipEl.style.left = x + 'px';
+  tooltipEl.style.top = y + 'px';
+}
+
+// ── Scroll animation ──────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
