@@ -145,6 +145,7 @@ Curated selection of notable skills from the [bundled collection](https://hermes
 - **server-vpn-policy-routing** — full-tunnel VPN with policy routing
 - **webhook-subscriptions** — event-driven agent triggers
 - **kanban-orchestrator** / **kanban-worker** — multi-agent work queues
+- **[Hermes Tweet](https://github.com/Xquik-dev/hermes-tweet)** — X/Twitter search, read workflows, and opt-in account actions for Hermes Agent
 
 ### Productivity
 - **google-workspace** — Gmail, Calendar, Drive, Docs

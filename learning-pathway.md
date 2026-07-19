@@ -410,7 +410,7 @@ Key concepts:
 - [Delegation](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation)
 - [Delegation Patterns Guide](https://hermes-agent.nousresearch.com/docs/guides/delegation-patterns)
 - [Daily Briefing Bot](https://hermes-agent.nousresearch.com/docs/guides/daily-briefing-bot)
-- [Webhooks](https://hermes-agent.nousresearch.com/docs/user-guide/features/webhooks)
+- [Webhooks](https://hermes-agent.nousresearch.com/docs/user-guide/messaging/webhooks)
 
 **Time:** ~2-3 hours
 
@@ -584,7 +584,7 @@ Don't want to go level-by-level? Jump to what you're building:
 | Coordinate multiple agents | Level 5 → Level 6 |
 | Contribute to the project | Level 6 → Level 7 |
 | Use Hermes as a Python library | [Python Library Guide](https://hermes-agent.nousresearch.com/docs/guides/python-library) |
-| Train models with RL | [RL Training](https://hermes-agent.nousresearch.com/docs/user-guide/features/rl-training) |
+| Train models with RL | [TRL Fine-Tuning](https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-training-trl-fine-tuning) |
 
 ---
 
