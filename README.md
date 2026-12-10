@@ -108,6 +108,7 @@ A structured, progressive guide from first install to advanced multi-agent syste
 - PII redaction — `hermes config set privacy.redact_pii true`
 - Command approval — `hermes config set approvals.mode smart`
 - Tirith scanner — built-in security scanner for shell commands
+- [FinShield](https://github.com/finogeeks/finsafe) — Windows x64 sandbox launcher for Hermes Desktop that runs the execution Host in AppContainer while keeping the desktop UI outside the sandbox (binary distribution).
 
 ---
 
